@@ -1,0 +1,17 @@
+# Use root/example as user/password credentials
+
+services:
+  db:
+    image: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: mysql
+      MYSQL_DATABASE: shopping # Optional: Name of the default database to create
+      MYSQL_USER: mysql # Optional: Username for a new user
+      MYSQL_PASSWORD: mysql # Optional: Password for the new user
+    ports:
+      - "3306:3306" # Maps host port 3306 to container port 3306
+    volumes:
+      - mysql_data:/var/lib/mysql # Persistent data volume
+volumes:
+  mysql_data:
